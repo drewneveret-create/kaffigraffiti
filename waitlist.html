@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Join the Waitlist</title>
+
+  <!-- Load the OneSignal SDK -->
+  <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
+
+  <script>
+    window.OneSignal = window.OneSignal || [];
+    OneSignal.push(function() {
+      OneSignal.init({
+        appId: "91194514-759c-41d9-ae1e-282ec749d749",  // replace with your App ID
+      });
+
+      // This runs when a user subscribes or unsubscribes
+      OneSignal.on('subscriptionChange', function(isSubscribed) {
+        if (isSubscribed) {
+          OneSignal.getUserId(function(userId) {
+            console.log("✅ OneSignal ID:", userId);
+            // Later you can send this ID to Google Sheets automatically
+          });
+        }
+      });
+    });
+  </script>
+</head>
+<body style="font-family: sans-serif; text-align:center; padding:40px;">
+  <h1>Waitlist Check-In</h1>
+  <p>Allow notifications to be notified when it’s your turn!</p>
+  <button onclick="OneSignal.registerForPushNotifications()">Enable Notifications</button>
+  <p>After clicking "Allow", you’ll receive a pop-up permission request.</p>
+</body>
+</html>
